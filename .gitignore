@@ -1,0 +1,9 @@
+node_modules/
+data/*
+!data/.gitkeep
+.env
+.env.*
+!.env.example
+*.log
+preview/e2e-failure-*.png
+.DS_Store
