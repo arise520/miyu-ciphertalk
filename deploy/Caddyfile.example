@@ -1,0 +1,21 @@
+# 密语 CipherTalk · Caddy 示例
+# 1. 把 chat.example.com 换成你的域名，并让 DNS 指向这台服务器；
+# 2. Caddy 会自动申请并续期 Let's Encrypt 证书；
+# 3. 本机 Node 服务监听 127.0.0.1:4321，并在 .env 里设 TRUST_PROXY=1。
+# 4. 若 Caddy 与密语都跑在 Docker 里，把 127.0.0.1:4321 改为 miyu:4321，并给 Caddy 加 expose。
+
+chat.example.com {
+	encode zstd gzip
+
+	# flush_interval -1 确保 SSE（聊天与在线状态）实时推送，不被反代缓冲。
+	# 显式覆盖 X-Forwarded-For 为直连客户端地址，避免外部伪造前缀绕过 IP 限流。
+	reverse_proxy 127.0.0.1:4321 {
+		flush_interval -1
+		header_up X-Forwarded-For {remote_host}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}

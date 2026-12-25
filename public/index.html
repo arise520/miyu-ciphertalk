@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07110e">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="密语 CipherTalk：端到端加密的私密群聊与点对点语音、视频通话。无需注册，分享链接即可加入。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="密语">
+  <meta name="application-name" content="密语">
+  <title>密语 CipherTalk · 端到端加密的私密聊天与通话</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳到主要内容</a>
+
+  <!-- 图标精灵：全部为内联 SVG，不依赖任何第三方字体或图标 CDN -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-logo" viewBox="0 0 32 32">
+      <path d="M6.8 13.0c0-4.2 3.2-7 7.6-7h3.2c4.5 0 7.6 2.9 7.6 7.1v2.3c0 4.3-3.1 7.2-7.6 7.2h-3.4l-5.3 3.8v-4.6c-1.4-1.2-2.1-2.9-2.1-5.0V13Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <circle cx="16" cy="13.8" r="2.1" fill="currentColor"/>
+      <path d="M16 14.4v3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3 19 5.8v5.3c0 4.5-2.8 7.7-7 9.4-4.2-1.7-7-4.9-7-9.4V5.8L12 3Z"/>
+      <path d="m8.8 11.8 2.3 2.3 4.2-4.5"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/>
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>
+      <path d="M12 14.5v2.5"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2Z"/>
+    </symbol>
+    <symbol id="i-phone-off" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2Z"/>
+      <path d="M4 4l16 16" stroke-width="2.2"/>
+    </symbol>
+    <symbol id="i-video" viewBox="0 0 24 24">
+      <rect x="3" y="7" width="12" height="10" rx="2.5"/>
+      <path d="m15 10.5 6-3v9l-6-3v-3Z"/>
+    </symbol>
+    <symbol id="i-video-off" viewBox="0 0 24 24">
+      <rect x="3" y="7" width="12" height="10" rx="2.5"/>
+      <path d="m15 10.5 6-3v9l-6-3v-3Z"/>
+      <path d="M4 4l16 16" stroke-width="2.2"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24">
+      <rect x="9" y="3" width="6" height="11" rx="3"/>
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/>
+      <path d="M12 18v3"/>
+      <path d="M8.5 21h7"/>
+    </symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24">
+      <rect x="9" y="3" width="6" height="11" rx="3"/>
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/>
+      <path d="M12 18v3"/>
+      <path d="M8.5 21h7"/>
+      <path d="M4 4l16 16" stroke-width="2.2"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24">
+      <path d="M4.5 11.5 20 4l-4.2 16-4.6-6.4L4.5 11.5Z"/>
+      <path d="m11.2 13.6 8.8-9.6"/>
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24">
+      <path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.4-2.4a4.5 4.5 0 0 0-6.4-6.4L11 6.6"/>
+      <path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.4 2.4a4.5 4.5 0 0 0 6.4 6.4L13 17.4"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <path d="M16 20v-1.6a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/>
+      <circle cx="9.5" cy="7.5" r="3.5"/>
+      <path d="M17 11a3.3 3.3 0 0 0 0-6.4"/>
+      <path d="M21 20v-1.6a4 4 0 0 0-3-3.8"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M12 7.5V12l3 2"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2.5"/>
+      <path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24">
+      <circle cx="18" cy="5.5" r="2.5"/>
+      <circle cx="6" cy="12" r="2.5"/>
+      <circle cx="18" cy="18.5" r="2.5"/>
+      <path d="m8.3 10.8 7.4-4M8.3 13.2l7.4 4"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14"/>
+      <path d="m13 6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24">
+      <path d="M19 12H5"/>
+      <path d="m11 6-6 6 6 6"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 5v14"/>
+      <path d="m6 13 6 6 6-6"/>
+    </symbol>
+    <symbol id="i-more" viewBox="0 0 24 24">
+      <circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+      <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+      <circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-leave" viewBox="0 0 24 24">
+      <path d="M10 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H10"/>
+      <path d="m14 8 4 4-4 4"/>
+      <path d="M18 12H9"/>
+    </symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M8.5 14c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/>
+      <path d="M9 9.5h.01M15 9.5h.01" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24">
+      <path d="M3.5 9.5a13 13 0 0 1 5.2-3.1"/>
+      <path d="M13.8 6.6a13 13 0 0 1 6.7 2.9"/>
+      <path d="M6.5 12.7a8.8 8.8 0 0 1 3.4-2.1"/>
+      <path d="M13 10.7a8.8 8.8 0 0 1 4.5 2"/>
+      <path d="M9.4 15.7a4.5 4.5 0 0 1 5.2 0"/>
+      <circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/>
+      <path d="M4 4l16 16" stroke-width="2.2"/>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 24 24">
+      <circle cx="8" cy="15.5" r="3.5"/>
+      <path d="m10.6 13.1 7.9-7.9"/>
+      <path d="m15.5 8.2 2.2 2.2"/>
+      <path d="m17.8 5.9 2.2 2.2"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M12 11v5"/>
+      <circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-message" viewBox="0 0 24 24">
+      <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H10l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5v-7Z"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 3.5 13.7 9l5.8 1.8-5.8 1.8L12 18l-1.7-5.4-5.8-1.8L10.3 9 12 3.5Z"/>
+      <path d="m18.5 16 .7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/>
+    </symbol>
+  </svg>
+
+  <div class="page-noise" aria-hidden="true"></div>
+  <div class="page-glow page-glow-a" aria-hidden="true"></div>
+  <div class="page-glow page-glow-b" aria-hidden="true"></div>
+
+  <!-- ============================== 落地页 ============================== -->
+  <div id="viewLanding" class="view landing-view">
+    <header class="landing-nav">
+      <a class="brand" href="#" aria-label="密语 CipherTalk 首页">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-logo"></use></svg></span>
+        <span class="brand-text"><strong>密语</strong><small>CipherTalk</small></span>
+      </a>
+      <div class="nav-actions">
+        <span class="nav-trust"><span class="pulse-dot"></span>端到端加密</span>
+        <button type="button" class="btn btn-ghost btn-sm" data-open="security">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>
+          安全说明
+        </button>
+      </div>
+    </header>
+
+    <main class="landing-main" id="mainContent">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span>PRIVATE BY DESIGN<span class="eyebrow-cn">私密通讯 · 自托管</span></p>
+          <h1>有些话，<br><span class="h1-seg">只该被</span><span class="h1-seg grad-text">听见的人</span><span class="h1-seg">听见。</span></h1>
+          <p class="lead">一间只属于你们的加密房间。群聊端到端加密，语音与视频点对点直连——不注册、不追踪，钥匙只在你们手里。</p>
+
+          <ul class="trust-list">
+            <li>
+              <span class="trust-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+              <div>
+                <strong>服务器只看见密文</strong>
+                <p>消息、昵称与通话信令都在浏览器内加密。房间密钥藏在邀请链接的 <code>#</code> 片段里，从不发送给服务器。</p>
+              </div>
+            </li>
+            <li>
+              <span class="trust-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"></use></svg></span>
+              <div>
+                <strong>语音与视频，点对点直连</strong>
+                <p>通话由 WebRTC 加密媒体承载，默认不经过服务器；在线成员旁点一下，就能发起加密通话。</p>
+              </div>
+            </li>
+            <li>
+              <span class="trust-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <div>
+                <strong>没有账号，到期即焚</strong>
+                <p>分享链接就能加入，不用手机号或邮箱。房间到期后，服务器上的密文历史与元数据一并删除。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-card-glow" aria-hidden="true"></div>
+          <div class="auth-card-head">
+            <div>
+              <p class="card-kicker">START A PRIVATE ROOM</p>
+              <h2>开始一场私密对话</h2>
+            </div>
+            <span class="lock-chip" title="房间密钥只在你的浏览器中生成">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
+              密钥仅在本机
+            </span>
+          </div>
+
+          <div class="auth-tabs" role="tablist" aria-label="创建或加入房间">
+            <button type="button" class="auth-tab is-active" id="tabCreate" role="tab" aria-selected="true" aria-controls="createForm" data-tab="create">创建房间</button>
+            <button type="button" class="auth-tab" id="tabJoin" role="tab" aria-selected="false" aria-controls="joinForm" data-tab="join">加入房间</button>
+          </div>
+
+          <form id="createForm" class="auth-form" novalidate>
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">你的昵称 <span class="req">必填</span></span>
+                <input id="createNick" name="nickname" type="text" maxlength="20" placeholder="朋友会看到这个名字" autocomplete="nickname" autocapitalize="off" spellcheck="false" required>
+              </label>
+              <label class="field">
+                <span class="field-label">房间名称 <span class="optional">可选</span></span>
+                <input id="createRoomName" name="roomName" type="text" maxlength="24" placeholder="例如：周末小聚" autocomplete="off">
+              </label>
+            </div>
+            <fieldset class="field ttl-field">
+              <legend class="field-label">房间有效期</legend>
+              <div class="segmented" id="ttlOptions" role="radiogroup" aria-label="房间有效期">
+                <label class="seg-item"><input type="radio" name="ttl" value="24"><span>24 小时</span></label>
+                <label class="seg-item"><input type="radio" name="ttl" value="168" checked><span>7 天</span></label>
+                <label class="seg-item"><input type="radio" name="ttl" value="720"><span>30 天</span></label>
+              </div>
+              <p class="hint">到期后，房间与加密记录会从服务器删除，无法恢复。</p>
+            </fieldset>
+            <p class="form-error" id="createError" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="createBtn" disabled>
+              <span class="btn-label">创建加密房间</span>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+            <p class="form-foot">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
+              房间密钥在本机生成，不会发送给服务器。
+            </p>
+          </form>
+
+          <form id="joinForm" class="auth-form" hidden novalidate>
+            <label class="field">
+              <span class="field-label">邀请链接</span>
+              <textarea id="joinLinkInput" name="invite" rows="3" placeholder="把朋友发来的邀请链接粘贴到这里" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+            </label>
+            <p class="hint">链接里 <code>#</code> 后面的部分就是房间钥匙。请只通过可信渠道分享。</p>
+            <p class="form-error" id="joinError" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="joinBtn" disabled>
+              <span class="btn-label">打开邀请</span>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+            <p class="form-foot">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>
+              打开后只需填一个昵称，就能进入房间。
+            </p>
+          </form>
+
+          <div class="auth-card-foot">
+            <div class="mini-steps" aria-hidden="true">
+              <span><b>01</b> 创建房间</span><i></i><span><b>02</b> 分享链接</span><i></i><span><b>03</b> 加密通话</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-strip" aria-label="技术与隐私特性">
+        <div class="strip-item"><span class="strip-label">AES-256-GCM</span><span class="strip-value">消息与信令端到端加密</span></div>
+        <div class="strip-item"><span class="strip-label">DTLS-SRTP</span><span class="strip-value">通话媒体加密传输</span></div>
+        <div class="strip-item"><span class="strip-label">P2P</span><span class="strip-value">音视频默认点对点直连</span></div>
+        <div class="strip-item"><span class="strip-label">0 账号</span><span class="strip-value">无手机号、无邮箱、无追踪</span></div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <span>密语 CipherTalk · 可自托管的私密通讯</span>
+      <span class="footer-dot"></span>
+      <span>Node.js 零第三方依赖</span>
+      <span class="footer-dot"></span>
+      <button type="button" class="link-btn" data-open="security">了解加密边界</button>
+    </footer>
+  </div>
+
+  <!-- ============================== 加入房间 ============================== -->
+  <div id="viewJoin" class="view join-view" hidden>
+    <header class="landing-nav">
+      <a class="brand" href="#" id="joinBrand" aria-label="密语 CipherTalk 首页">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-logo"></use></svg></span>
+        <span class="brand-text"><strong>密语</strong><small>CipherTalk</small></span>
+      </a>
+      <div class="nav-actions">
+        <span class="nav-trust"><span class="pulse-dot"></span>端到端加密</span>
+        <button type="button" class="btn btn-ghost btn-sm" data-open="security">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>
+          安全说明
+        </button>
+      </div>
+    </header>
+
+    <main class="join-main" id="joinMain">
+      <div class="join-card">
+        <div class="join-card-glow" aria-hidden="true"></div>
+        <button type="button" class="back-link" id="joinBack">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+          返回首页
+        </button>
+        <div class="join-emblem">
+          <span class="join-emblem-ring"></span>
+          <span class="join-emblem-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-logo"></use></svg></span>
+        </div>
+        <p class="card-kicker">YOU'RE INVITED</p>
+        <h1 class="join-title" id="joinRoomName">一个加密房间</h1>
+        <p class="join-sub">邀请你加入一场端到端加密的对话</p>
+
+        <div class="join-ticket">
+          <div class="join-ticket-row">
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg> 房间安全码</span>
+            <code class="mono" id="joinFingerprint">—</code>
+          </div>
+          <p>进入后可以和房间里的朋友核对这串安全码，确认大家拿到的是同一把钥匙。</p>
+        </div>
+
+        <form id="joinConfirmForm" class="auth-form join-form" novalidate>
+          <label class="field">
+            <span class="field-label">你的昵称 <span class="req">必填</span></span>
+            <input id="joinNick" name="nickname" type="text" maxlength="20" placeholder="朋友会看到这个名字" autocomplete="nickname" autocapitalize="off" spellcheck="false" required>
+          </label>
+          <p class="form-error" id="joinConfirmError" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="joinConfirmBtn" disabled>
+            <span class="btn-label">进入加密房间</span>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+          <p class="form-foot">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
+            房间密钥只保存在当前浏览器中，不会发送给服务器。
+          </p>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- ============================== 房间 ============================== -->
+  <div id="viewRoom" class="view room-view" hidden>
+    <div class="room-shell">
+      <aside class="room-sidebar" aria-label="房间信息与成员">
+        <div class="sidebar-top">
+          <span class="brand brand-sm">
+            <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-logo"></use></svg></span>
+            <span class="brand-text"><strong>密语</strong><small>CipherTalk</small></span>
+          </span>
+          <span class="pill-secure"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>端到端加密</span>
+        </div>
+
+        <div class="room-card">
+          <div class="room-avatar" id="sideRoomAvatar" aria-hidden="true">密</div>
+          <div class="room-card-info">
+            <h1 id="sideRoomName">加密房间</h1>
+            <p><span id="sideOnlineCount">1</span> 人在线<span class="meta-dot"></span><span id="sideExpiry">—</span></p>
+          </div>
+          <button type="button" class="icon-btn" id="sideInviteBtn" aria-label="邀请朋友" title="邀请朋友">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"></use></svg>
+          </button>
+        </div>
+
+        <button type="button" class="fingerprint-row" id="sideFingerprintBtn" title="点击查看安全说明">
+          <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg> 安全码</span>
+          <code class="mono" id="sideFingerprint">—</code>
+        </button>
+
+        <div class="members-head">
+          <span>在线成员</span>
+          <span class="members-count" id="membersCount">1</span>
+        </div>
+        <ul class="member-list" id="memberList" aria-label="在线成员"></ul>
+
+        <div class="sidebar-foot">
+          <button type="button" class="btn btn-primary btn-block" id="inviteBtn">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"></use></svg>
+            邀请朋友进入房间
+          </button>
+          <div class="sidebar-foot-row">
+            <button type="button" class="btn btn-ghost btn-sm" data-open="security">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>
+              安全说明
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="leaveBtn">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leave"></use></svg>
+              离开房间
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="room-main" aria-label="聊天">
+        <header class="room-header">
+          <div class="room-header-info">
+            <button type="button" class="icon-btn mobile-only" id="mobileBackBtn" aria-label="离开房间" title="离开房间">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+            </button>
+            <div class="room-title-wrap">
+              <h2 id="roomHeaderTitle">加密房间</h2>
+              <p>
+                <span class="secure-inline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>端到端加密</span>
+                <span class="dot-sep"></span>
+                <span id="headerOnline">1 人在线</span>
+              </p>
+            </div>
+          </div>
+          <div class="room-header-actions">
+            <span class="conn-pill is-online" id="connPill" role="status"><i></i><span id="connText">已加密连接</span></span>
+            <button type="button" class="icon-btn mobile-only" id="mobileInviteBtn" aria-label="邀请朋友" title="邀请朋友">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"></use></svg>
+            </button>
+            <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="房间选项" title="房间选项">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-more"></use></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="conn-banner" id="connBanner" role="status" hidden>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wifi-off"></use></svg>
+          <span>连接中断，正在重新连接…</span>
+        </div>
+
+        <div class="members-strip" id="membersStrip" aria-label="在线成员"></div>
+
+        <div class="chat-area" id="chatArea">
+          <div class="chat-scroll" id="chatScroll" tabindex="-1">
+            <div class="welcome-block" id="welcomeBlock">
+              <div class="welcome-orb">
+                <span class="welcome-orb-ring"></span>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-logo"></use></svg>
+              </div>
+              <p class="card-kicker">ROOM IS READY</p>
+              <h3>只属于你们的空间，已经准备好了。</h3>
+              <p>把邀请链接发给信任的人，就可以开始加密聊天。<br class="desktop-only">在线成员旁有通话按钮，可以发起一对一语音或视频通话。</p>
+              <button type="button" class="btn btn-primary" id="welcomeInviteBtn">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"></use></svg>
+                邀请朋友进来
+              </button>
+            </div>
+            <div class="message-list" id="messageList" role="log" aria-live="polite" aria-label="聊天消息"></div>
+          </div>
+          <button type="button" class="new-msg-btn" id="jumpBottomBtn" hidden>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+            有新消息
+          </button>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="composer" id="composer">
+            <button type="button" class="icon-btn composer-emoji" id="emojiBtn" aria-label="插入表情" aria-expanded="false" aria-controls="emojiPanel">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-smile"></use></svg>
+            </button>
+            <textarea id="messageInput" rows="1" maxlength="4000" placeholder="写下只属于这里的话…" aria-label="消息内容" enterkeyhint="send"></textarea>
+            <button type="button" class="send-btn" id="sendBtn" aria-label="发送消息" disabled>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"></use></svg>
+            </button>
+            <div class="emoji-panel" id="emojiPanel" hidden></div>
+          </div>
+          <div class="composer-meta">
+            <span id="composerHint">Enter 发送 · Shift + Enter 换行</span>
+            <span id="charCount" hidden>0 / 4000</span>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================== 邀请弹窗 ============================== -->
+  <div class="modal-layer" id="inviteModal" hidden>
+    <div class="modal-backdrop" data-close-modal="inviteModal"></div>
+    <section class="modal invite-modal" role="dialog" aria-modal="true" aria-labelledby="inviteTitle">
+      <button type="button" class="modal-x" data-close-modal="inviteModal" aria-label="关闭">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+      <p class="card-kicker">INVITE</p>
+      <h2 id="inviteTitle">邀请朋友进入房间</h2>
+      <p class="modal-desc">对方打开链接、填一个昵称，就能进入这个加密房间。</p>
+      <div class="invite-grid">
+        <div class="qr-card">
+          <img id="qrImage" alt="包含邀请链接的二维码" width="176" height="176">
+          <span>扫码加入</span>
+        </div>
+        <div class="invite-info">
+          <label class="invite-link-label" for="inviteLink">邀请链接</label>
+          <div class="invite-link-row">
+            <input id="inviteLink" class="invite-link" type="text" readonly aria-label="邀请链接" spellcheck="false">
+          </div>
+          <div class="invite-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="copyInviteBtn">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <span class="btn-label">复制链接</span>
+            </button>
+            <button type="button" class="btn btn-soft btn-sm" id="shareInviteBtn" hidden>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-share"></use></svg>
+              分享
+            </button>
+          </div>
+          <div class="invite-warning">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"></use></svg>
+            <p><strong>链接就是钥匙。</strong>任何拿到它的人都能进入房间、读取全部历史。请只发给信任的人。</p>
+          </div>
+          <div class="invite-fingerprint">
+            <span>房间安全码</span>
+            <code class="mono" id="inviteFingerprint">—</code>
+          </div>
+        </div>
+      </div>
+      <p class="modal-foot-note invite-local-note" id="inviteLocalNote" hidden>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span>当前是本机地址，其他人无法访问。部署到公网并启用 HTTPS 后，再把链接分享给朋友。</span>
+      </p>
+    </section>
+  </div>
+
+  <!-- ============================== 安全说明 ============================== -->
+  <div class="modal-layer" id="securityModal" hidden>
+    <div class="modal-backdrop" data-close-modal="securityModal"></div>
+    <section class="modal security-modal" role="dialog" aria-modal="true" aria-labelledby="securityTitle">
+      <button type="button" class="modal-x" data-close-modal="securityModal" aria-label="关闭">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+      <p class="card-kicker">HOW IT WORKS</p>
+      <h2 id="securityTitle">安全说明</h2>
+      <div class="security-hero">
+        <span class="security-hero-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+        <div>
+          <strong>端到端加密，服务器只当邮差。</strong>
+          <p>你的浏览器在本机加密消息与通话信令，再交给服务器转发。服务器保存的消息只有密文，也没有房间密钥。</p>
+        </div>
+      </div>
+      <div class="sec-grid">
+        <article class="sec-card">
+          <span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message"></use></svg></span>
+          <h3>消息与昵称</h3>
+          <p>房间密钥来自邀请链接 <code>#</code> 后的 256 位随机数，经 HKDF 派生。聊天、昵称和信令统一用 AES-256-GCM 加密；密文绑定房间与发送者，调换或篡改会导致解密失败。</p>
+        </article>
+        <article class="sec-card">
+          <span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"></use></svg></span>
+          <h3>语音与视频</h3>
+          <p>通话媒体由 WebRTC 点对点传输，使用浏览器原生的 DTLS-SRTP 加密。SDP 与 ICE 信令同样走房间密文；若管理员配置了 TURN 中继，直连不通时会自动改用中继转发，媒体仍保持加密。</p>
+        </article>
+        <article class="sec-card">
+          <span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg></span>
+          <h3>服务器能看见什么</h3>
+          <p>房间编号、成员数量与在线状态、IP 地址、连接时间、密文大小与发送频率、房间有效期；也能区分需要暂存的聊天密文和只转发的临时密文（资料与通话信令）。它看不到消息与昵称的明文、通话内容或房间密钥，也看不到临时密文的具体类型。</p>
+        </article>
+        <article class="sec-card">
+          <span class="sec-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"></use></svg></span>
+          <h3>边界与提醒</h3>
+          <p>同一个房间共用一把密钥：拿到邀请链接的人能读取全部历史；没有前向保密，密钥泄露后历史消息可被解密；房间成员彼此信任，技术上有能力伪造显示名或消息内的作者标识。通话对端可能看到你的 IP。请只把链接发给信任的人，并通过 HTTPS 访问。</p>
+        </article>
+      </div>
+      <div class="fingerprint-box">
+        <div>
+          <span class="fingerprint-box-title">当前房间安全码</span>
+          <p id="securityFingerprintDesc">和房间里的朋友核对这串安全码，确认你们进入的是同一个密钥的房间。在房间中可见。</p>
+        </div>
+        <code class="mono" id="securityFingerprint">—</code>
+      </div>
+      <p class="modal-foot-note">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span>浏览器端加密依赖服务器提供的前端代码。请只使用你信任的部署，或自己托管这一套开源代码。</span>
+      </p>
+    </section>
+  </div>
+
+  <!-- ============================== 离开确认 ============================== -->
+  <div class="modal-layer" id="leaveModal" hidden>
+    <div class="modal-backdrop" data-close-modal="leaveModal"></div>
+    <section class="modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="leaveTitle">
+      <button type="button" class="modal-x" data-close-modal="leaveModal" aria-label="关闭">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+      <span class="confirm-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leave"></use></svg></span>
+      <h2 id="leaveTitle">离开这个房间？</h2>
+      <p class="modal-desc">本机会断开连接并清除当前会话。房间里的密文记录会保留到有效期结束；想重新进入，需要再次打开邀请链接。</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-modal="leaveModal">继续留在房间</button>
+        <button type="button" class="btn btn-danger" id="confirmLeaveBtn">离开房间</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================== 移动端房间菜单 ============================== -->
+  <div class="modal-layer" id="menuModal" hidden>
+    <div class="modal-backdrop" data-close-modal="menuModal"></div>
+    <section class="modal menu-modal" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+      <h2 id="menuTitle">房间选项</h2>
+      <div class="menu-list">
+        <button type="button" class="menu-item" id="menuInviteBtn">
+          <span class="menu-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"></use></svg></span>
+          <span><strong>邀请朋友</strong><small>复制链接或展示二维码</small></span>
+        </button>
+        <button type="button" class="menu-item" data-open="security">
+          <span class="menu-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+          <span><strong>安全说明</strong><small>加密方式、服务器能看到什么</small></span>
+        </button>
+        <button type="button" class="menu-item menu-item-danger" id="menuLeaveBtn">
+          <span class="menu-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leave"></use></svg></span>
+          <span><strong>离开房间</strong><small>断开连接并清除当前会话</small></span>
+        </button>
+      </div>
+      <button type="button" class="btn btn-ghost btn-block" data-close-modal="menuModal">取消</button>
+    </section>
+  </div>
+
+  <!-- ============================== 来电 ============================== -->
+  <div class="call-layer incoming-layer" id="incomingLayer" hidden>
+    <div class="call-backdrop"></div>
+    <section class="incoming-card" role="dialog" aria-modal="true" aria-labelledby="incomingName" aria-describedby="incomingDesc">
+      <div class="incoming-avatar-wrap">
+        <span class="incoming-ring incoming-ring-a" aria-hidden="true"></span>
+        <span class="incoming-ring incoming-ring-b" aria-hidden="true"></span>
+        <span class="avatar avatar-xl tone-0" id="incomingAvatar">?</span>
+      </div>
+      <p class="card-kicker">ENCRYPTED CALL</p>
+      <h2 id="incomingName">朋友</h2>
+      <p class="incoming-desc" id="incomingDesc">邀请你进行端到端加密语音通话</p>
+      <div class="incoming-actions">
+        <div class="incoming-action">
+          <button type="button" class="call-round-btn danger" id="rejectCallBtn" aria-label="拒绝来电">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone-off"></use></svg>
+          </button>
+          <span>拒绝</span>
+        </div>
+        <div class="incoming-action">
+          <button type="button" class="call-round-btn accept" id="acceptCallBtn" aria-label="接听来电">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"></use></svg>
+          </button>
+          <span>接听</span>
+        </div>
+      </div>
+      <p class="call-secure-note">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
+        信令已加密 · 接通后点对点传输
+      </p>
+    </section>
+  </div>
+
+  <!-- ============================== 通话界面 ============================== -->
+  <div class="call-layer call-overlay" id="callLayer" hidden>
+    <div class="call-stage" id="callStage" data-phase="idle">
+      <div class="call-topbar">
+        <div class="call-peer">
+          <span class="call-secure-chip">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
+            端到端加密
+          </span>
+          <h2 id="callPeerName">—</h2>
+          <p id="callStatus" role="status">正在连接…</p>
+        </div>
+        <div class="call-timer" id="callTimer" aria-label="通话时长">00:00</div>
+      </div>
+
+      <div class="call-body" id="callBody">
+        <div class="call-audio-view" id="callAudioView">
+          <div class="call-pulse">
+            <span class="call-pulse-ring call-pulse-ring-a" aria-hidden="true"></span>
+            <span class="call-pulse-ring call-pulse-ring-b" aria-hidden="true"></span>
+            <span class="avatar avatar-xxl tone-0" id="callAvatar">?</span>
+          </div>
+          <p class="call-audio-name" id="callAudioName">—</p>
+          <p class="call-audio-hint" id="callAudioHint">正在建立加密连接…</p>
+          <div class="call-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <video id="remoteVideo" class="remote-video" autoplay playsinline hidden></video>
+        <div class="call-local-pip" id="localPip" hidden>
+          <video id="localVideo" autoplay playsinline muted></video>
+          <span class="local-pip-label">你</span>
+        </div>
+        <div class="call-camera-off-note" id="cameraOffNote" hidden>摄像头已关闭</div>
+      </div>
+
+      <div class="call-controls">
+        <button type="button" class="call-ctrl" id="muteBtn" aria-label="静音" aria-pressed="false">
+          <span class="call-ctrl-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use id="muteUse" href="#i-mic"></use></svg></span>
+          <span class="call-ctrl-label" id="muteLabel">静音</span>
+        </button>
+        <button type="button" class="call-ctrl" id="cameraBtn" aria-label="关闭摄像头" aria-pressed="false">
+          <span class="call-ctrl-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use id="cameraUse" href="#i-video"></use></svg></span>
+          <span class="call-ctrl-label" id="cameraLabel">摄像头</span>
+        </button>
+        <button type="button" class="call-ctrl call-ctrl-end" id="hangupBtn" aria-label="结束通话">
+          <span class="call-ctrl-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone-off"></use></svg></span>
+          <span class="call-ctrl-label">结束</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== 浮层容器 ============================== -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+  <noscript>
+    <div class="noscript">密语需要启用 JavaScript 才能在你的浏览器内加密消息与通话。</div>
+  </noscript>
+</body>
+</html>

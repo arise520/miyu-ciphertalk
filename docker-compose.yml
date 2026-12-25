@@ -1,0 +1,40 @@
+# 密语 CipherTalk · Docker Compose 部署
+#
+# 默认只监听 127.0.0.1:4321，供同机反向代理（Caddy / Nginx）转发 HTTPS。
+# HTTPS 不是可选项：浏览器在非安全上下文中会禁用 Web Crypto 与麦克风。
+#
+#   cp .env.example .env      # 必填：至少按需设置 PUBLIC_URL / TRUST_PROXY / TURN
+#   docker compose up -d --build
+#
+# .env 里的所有变量（PUBLIC_URL、TRUST_PROXY、STUN/TURN、ICE_SERVERS_JSON 以及各项限额）
+# 都会通过 env_file 传入容器；HOST / PORT / DATA_DIR 由下方 environment 固定。
+# 然后让 Caddy / Nginx 把 https://你的域名 反代到 127.0.0.1:4321（见 deploy/）。
+
+services:
+  miyu:
+    build: .
+    image: miyu-ciphertalk:1.0.0
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # 服务在容器内必须监听 0.0.0.0，宿主机侧只发布到 127.0.0.1。
+      HOST: 0.0.0.0
+      PORT: 4321
+      DATA_DIR: /app/data
+    ports:
+      # 绑定在本机回环地址：公网必须经 HTTPS 反向代理访问。
+      # 仅在本机/内网调试时才考虑改成 "4321:4321"（非 localhost 的 HTTP 无法使用加密与通话）。
+      - "127.0.0.1:4321:4321"
+    volumes:
+      - miyu-data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  miyu-data:

@@ -1,0 +1,115 @@
+{
+  "app": "密语 CipherTalk",
+  "version": "1.0.0",
+  "testedAt": "2026-12-25T07:40:18.131Z",
+  "browser": "Chromium (Playwright 153.0.8010.12, headless)",
+  "node": "v24.19.0",
+  "server": "http://127.0.0.1:36165",
+  "viewports": [
+    "desktop 1440x1000",
+    "mobile 390x844"
+  ],
+  "steps": 15,
+  "passed": 15,
+  "failed": 0,
+  "results": [
+    {
+      "name": "落地页：标题、安全说明弹窗、无效邀请校验、无横向溢出",
+      "ok": true,
+      "ms": 2962
+    },
+    {
+      "name": "创建加密房间：房间界面、安全码、邀请弹窗、二维码与复制链接",
+      "ok": true,
+      "ms": 1879
+    },
+    {
+      "name": "阿澈（手机）通过邀请链接加入：落地页截图、加入页、自动同步成员与安全码",
+      "ok": true,
+      "ms": 3516
+    },
+    {
+      "name": "小满（手机）加入：三人群聊成形、在线人数与安全码一致",
+      "ok": true,
+      "ms": 2087
+    },
+    {
+      "name": "群聊实时收发：Enter 发送、按钮发送、三条消息在所有端一致且自己的靠右",
+      "ok": true,
+      "ms": 2465
+    },
+    {
+      "name": "消息安全：HTML 按纯文本显示、URL 仅链接化、换行保留、发送状态回执",
+      "ok": true,
+      "ms": 417
+    },
+    {
+      "name": "安全说明：显示当前房间安全码、四张说明卡，Esc 可关闭",
+      "ok": true,
+      "ms": 1188
+    },
+    {
+      "name": "通话流程：拒绝、主叫取消、忙线、接听音频、静音与挂断",
+      "ok": true,
+      "ms": 11073
+    },
+    {
+      "name": "视频通话：接听、双向视频、摄像头开关、挂断",
+      "ok": true,
+      "ms": 11060
+    },
+    {
+      "name": "服务端磁盘只保存密文：不出现聊天明文、昵称、房间密钥或访问 token",
+      "ok": true,
+      "ms": 604
+    },
+    {
+      "name": "刷新后自动恢复房间：历史恢复、自己的旧消息仍靠右、成员名重新同步",
+      "ok": true,
+      "ms": 1315
+    },
+    {
+      "name": "离开房间：确认弹窗、取消与确认、回到首页并清空 hash，其他成员在线人数同步",
+      "ok": true,
+      "ms": 1425
+    },
+    {
+      "name": "落地页收尾校验：无效邀请与跨站邀请被拒绝，不发出鉴权请求",
+      "ok": true,
+      "ms": 685
+    },
+    {
+      "name": "PWA：Service Worker 已激活，缓存仅含应用外壳，绝不含 /api 响应",
+      "ok": true,
+      "ms": 27
+    },
+    {
+      "name": "全程无未捕获页面错误、无控制台错误",
+      "ok": true,
+      "ms": 0
+    }
+  ],
+  "screenshots": [
+    "landing-desktop.png",
+    "landing-mobile.png",
+    "join-mobile.png",
+    "invite-desktop.png",
+    "room-desktop.png",
+    "room-mobile.png",
+    "security-desktop.png",
+    "incoming-mobile.png",
+    "call-audio-desktop.png",
+    "call-audio-mobile.png",
+    "call-video-desktop.png",
+    "call-video-mobile.png",
+    "room-desktop-rejoined.png"
+  ],
+  "e2eeChecks": {
+    "plaintextAbsentFromServerFile": true,
+    "roomSecretAbsentFromServerFile": true,
+    "xssRenderedAsText": true,
+    "linksRelNoopener": true,
+    "ownMessagesAlignedAfterReload": true,
+    "pwaCacheHasNoApi": true
+  }
+}

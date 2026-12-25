@@ -1,0 +1,18 @@
+{
+  "name": "miyu-ciphertalk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "密语 CipherTalk · 端到端加密的私密群聊与点对点音视频通话（零第三方运行时依赖）",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/crypto.mjs && node tests/smoke.mjs",
+    "test:crypto": "node tests/crypto.mjs",
+    "test:api": "node tests/smoke.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:all": "node tests/crypto.mjs && node tests/smoke.mjs && node tests/e2e.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

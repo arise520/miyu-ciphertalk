@@ -1,0 +1,20 @@
+# Render Blueprint（可选）：在没有 GitHub 集成时也可以把本仓库作为 Public Git 仓库导入。
+# 免费实例会在约 15 分钟没有新的入站请求后休眠，下一次访问会自动唤醒（冷启动可能需要几十秒）；
+# 有房间打开时 SSE 心跳会持续产生入站/出站流量，通常不会休眠。需要始终在线时升级到付费实例。
+services:
+  - type: web
+    name: miyu-ciphertalk
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: "0.0.0.0"
+      - key: TRUST_PROXY
+        value: "1"

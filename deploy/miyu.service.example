@@ -1,0 +1,25 @@
+# 密语 CipherTalk · systemd 示例（直接跑 Node，不用 Docker 时）
+# 把 /opt/miyu 换成实际目录；创建仅用于运行服务的低权限用户 miyu。
+[Unit]
+Description=密语 CipherTalk (E2EE chat + WebRTC calls)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=miyu
+Group=miyu
+WorkingDirectory=/opt/miyu
+EnvironmentFile=/opt/miyu/.env
+ExecStart=/usr/bin/node /opt/miyu/server.mjs
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/miyu/data
+ProtectHome=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
